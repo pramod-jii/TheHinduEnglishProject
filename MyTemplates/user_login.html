@@ -1,0 +1,82 @@
+
+{% extends 'master.html' %}
+
+<!--======================Title===========================-->
+{% block title}
+
+Home Page
+
+{% endblock % }
+<!--=======================Titel Close==========================-->
+
+
+
+
+<!--========================CSS=========================-->
+{% block csspage %}
+
+
+{% endblock %}
+<!--=========================CSS Close========================-->
+
+
+
+
+
+
+
+<!--========================body=========================-->
+{% block body %}
+
+    <div class="container min-vh-100">
+        <div class="row text-center text-white bg-success  my-2 py-2">
+            <h3>User Login Page</h3>
+        </div>
+        <div class="row">
+            <form class="form my-3 p-5 border border-2 rounded-4" method="post" action="login_data">
+                <div class="bg-warning text-danger">{{msg}}</div>
+                {% csrf_token %}
+
+                <div class="form-floating mb-3">
+                    <label for="floatingUname">User Name</label>
+                  <input type="text" name="username" class="form-control" id="floatingUname" placeholder="UserName">
+                </div>
+                <div class="form-floating mb-3">
+                    <label for="floatingPassword">Password</label>
+                  <input type="password" name="password" class="form-control" id="floatingPassword" placeholder="Password">
+                </div>
+
+
+                <div class="row">
+                </div>
+                <div class="mb-3">
+                    <button class="btn btn-info" type="submit"  >submit</button>
+                    <button class="btn btn-danger" type="reset"  >cancel</button>
+                </div>
+                <p class="text-danger">
+                    <a href="user_reg"> if you don't have account! registered here</a>
+                </p>
+                <p>
+                    <a class="btn btn-primary" href="forget_user_send_email"> forget password?</a>
+                </p>
+
+            </form>
+        </div>
+
+    </div>
+
+
+
+
+{% endblock %}
+<!--=========================bodt Close========================-->
+
+
+
+
+<!--=========================JavaScript========================-->
+{% block jspage %}
+
+
+{% endblock %}
+<!--=========================JavaScript Close========================-->>

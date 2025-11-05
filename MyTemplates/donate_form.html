@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donate Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #007bff 0%, #6f42c1 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .donate-card {
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 450px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .form-control {
+      border-radius: 10px;
+      border: 1px solid #ced4da;
+      transition: 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+    }
+
+    h2 {
+      font-weight: 700;
+      color: #007bff;
+      margin-bottom: 25px;
+    }
+
+    .btn-donate {
+      background: linear-gradient(45deg, #28a745, #20c997);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-donate:hover {
+      background: linear-gradient(45deg, #20c997, #28a745);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40,167,69,0.3);
+    }
+
+    .donate-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #e9f7ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      color: #28a745;
+      font-size: 30px;
+    }
+
+    label {
+      font-weight: 500;
+    }
+      h8{
+      color:blue
+      }
+  </style>
+</head>
+<body>
+  <div class="donate-card">
+    <div class="donate-icon">
+      💚
+    </div>
+    <h2 class="text-center">Donate Us</h2>
+      <h8 >Please donate for Poor Children/ Anath_Ashram Thanks ❤️ </h8>
+      <br/>
+      <br/>
+
+    <form method="POST" action="donate">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" placeholder="Enter your email address" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Amount (₹)</label>
+        <input type="number" name="amount" class="form-control" placeholder="Enter donation amount" min="1" required>
+      </div>
+
+      <button type="submit" class="btn btn-donate w-100 py-2 mt-2">Proceed to Pay</button>
+    </form>
+
+    <p class="text-center text-muted mt-3 mb-0" style="font-size: 14px;">
+      Every contribution helps us grow ❤️
+    </p>
+  </div>
+</body>
+</html>

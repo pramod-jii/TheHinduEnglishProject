@@ -1,0 +1,89 @@
+
+{% extends 'master.html' %}
+
+<!--======================Title===========================-->
+{% block title}
+
+Home Page
+
+{% endblock % }
+<!--=======================Titel Close==========================-->
+
+
+
+
+<!--========================CSS=========================-->
+{% block csspage %}
+
+
+{% endblock %}
+<!--=========================CSS Close========================-->
+
+
+
+
+
+
+
+<!--========================body=========================-->
+{% block body %}
+
+    <div class="container min-vh-100">
+        <div class="row text-center text-white bg-success  my-2 py-2">
+            <h3>Admin Add Event Form</h3>
+        </div>
+        <div class="row">
+            <form class="form my-3 p-5 border border-2 rounded-4" method="post" action="admin_add_event_data">
+                <div class="bg-warning text-danger">{{msg}}</div>
+                {% csrf_token %}
+                <div class=" mb-3">
+                    <label for="floatingevent">Event Name</label>
+                  <input type="text" required name="ename" class="form-control" id="floatingevent" placeholder="Event Name">
+                </div>
+                <div class=" mb-3">
+                    <label for="floatingUdate">Event Date</label>
+                  <input type="date" required name="edate" min="{{edate}}" class="form-control" id="floatingUdate" placeholder="Event Date">
+                </div>
+                <div class=" mb-3">
+                    <label for="floatingInput">Event Time</label>
+                  <input type="time" required name="etime"  class="form-control" id="floatingInput" placeholder="Event Time">
+                </div>
+                <div class=" mb-3">
+                    <label for="floatingduration">Event Duration /hours</label>
+                  <input type="number" required name="eduration"  class="form-control" id="floatingduration" placeholder="Event Duration /hours">
+                </div>
+
+                <div class="mb-3">
+                    <button class="btn btn-info" type="submit"  >Book Now</button>
+                    <button class="btn btn-danger" type="reset"  >cancel</button>
+                </div>
+
+
+            </form>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}
+<!--=========================bodt Close========================-->
+
+
+
+
+<!--=========================JavaScript========================-->
+{% block jspage %}
+
+
+{% endblock %}
+<!--=========================JavaScript Close========================-->>

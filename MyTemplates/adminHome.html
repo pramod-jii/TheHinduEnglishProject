@@ -1,0 +1,68 @@
+
+{% extends 'master.html' %}
+
+<!--======================Title===========================-->
+{% block title}
+
+Home Page
+
+{% endblock % }
+{% load static %}
+<!--=======================Titel Close==========================-->
+
+
+
+
+<!--========================CSS=========================-->
+{% block csspage %}
+
+
+{% endblock %}
+<!--=========================CSS Close========================-->
+
+
+
+
+
+
+
+<!--========================body=========================-->
+{% block body %}
+
+    <div class="container">
+        <div class="row text-center text-white bg-success  my-2 py-2">
+            <h3>Welcome {{aname}} to Admin Home Page</h3>
+            <h3> {{status}} </h3>
+        </div>
+        <div class="row my-4">
+            <div class="col-md-6">
+                <a href="admin_all_ground_data">
+                    <img class="img-fluid w-50 " src="{% static 'img/all_events.jpeg' %}" />
+                    <p>show more Ground Book data ...</p>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a href="admin_manage_event">
+
+                    <img class="img-fluid w-50 " src="{% static 'img/ground_book.webp' %}" />
+                    <p>Manage all Events </p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+
+
+{% endblock %}
+<!--=========================bodt Close========================-->
+
+
+
+
+<!--=========================JavaScript========================-->
+{% block jspage %}
+
+
+{% endblock %}
+<!--=========================JavaScript Close========================-->

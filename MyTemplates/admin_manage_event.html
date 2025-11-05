@@ -1,0 +1,92 @@
+
+{% extends 'master.html' %}
+
+<!--======================Title===========================-->
+{% block title}
+
+Home Page
+
+{% endblock % }
+<!--=======================Titel Close==========================-->
+
+
+
+
+<!--========================CSS=========================-->
+{% block csspage %}
+
+
+{% endblock %}
+<!--=========================CSS Close========================-->
+
+
+
+
+
+
+
+<!--========================body=========================-->
+{% block body %}
+
+    <div class="container">
+        <div class="row text-center text-white bg-success  my-2 py-2">
+            <h3>Admin manage all Events </h3>
+            <p class="py-2 bg-dark text-white">{{status}}</p>
+
+
+        </div>
+        <div class="mt-4">
+            <a class="btn btn-primary bg-lg" href="admin_add_event"><i class="fa-solid fa-plus"></i> add event</a>
+        </div>
+        <div class="row my-4">
+            <table class="table table-hover table-striped">
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Duration</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for x in data %}
+                    <tr>
+                        <td>{{x.ename}}</td>
+                        <td>{{x.edate}}</td>
+                        <td>{{x.etime}}</td>
+                        <td>{{x.eduration}}</td>
+
+
+                        <td>
+                            <a class="btn btn-primary " href="{% url 'admin_event_edit' %}?eid={{x.eid}}">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </a>
+                            <a class="btn btn-danger" href="{% url 'admin_event_delete' %}?eid={{x.eid}}">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+
+{% endblock %}
+<!--=========================bodt Close========================-->
+
+
+
+
+<!--=========================JavaScript========================-->
+{% block jspage %}
+
+
+{% endblock %}
+<!--=========================JavaScript Close========================-->

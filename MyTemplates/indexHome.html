@@ -1,0 +1,103 @@
+{% extends 'master.html' %}
+
+{% block title %}
+Home Page
+{% endblock %}
+
+{% block csspage %}
+<style>
+  .card {
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease-in-out;
+  }
+  .card:hover {
+      transform: scale(1.02);
+  }
+
+  /* English and Hindi block styling */
+  .text-block {
+      background: #f9f9ff;
+      border-left: 5px solid #007bff;
+      padding: 10px 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      font-weight: 500;
+  }
+  .text-block strong {
+      color: #0056b3;
+  }
+
+  /* Word meanings grid */
+  .word-meanings {
+      background: #f5faff;
+      border-left: 5px solid #0d6efd;
+      padding: 12px 15px;
+      border-radius: 5px;
+      margin-top: 10px;
+  }
+
+  .word-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 20px;
+  }
+
+  .word-item {
+      font-weight: bold;
+  }
+  .word {
+      color: red;
+  }
+  .meaning {
+      color: blue;
+      font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+      .word-grid {
+          grid-template-columns: 1fr;
+      }
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="bg-white p-4 rounded shadow-sm">
+  <div class="text-center mb-4">
+      <h1 class="h4 text-primary fw-bold">{{ day_name }} - {{ today_date }}</h1>
+  </div>
+
+  <h3 class="h5 mb-3 text-center">Saved Data</h3>
+
+  {% for item in all_data %}
+  <div class="card mb-4 p-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="text-primary">{{ item.title }}</h5>
+          <small class="text-muted">{{ item.created_at }}</small>
+      </div>
+
+      <div class="text-block">
+          <strong>English:</strong> {{ item.english_line }}
+      </div>
+      <div class="text-block">
+          <strong>Hindi:</strong> {{ item.hindi_line }}
+      </div>
+
+      <div class="word-meanings">
+          <strong>Word Meanings:</strong>
+          <div class="word-grid mt-2">
+              {% for word, meaning in item.word_meanings.items %}
+              <div class="word-item">
+                  <span class="word">{{ word }}</span> -
+                  <span class="meaning">{{ meaning }}</span>
+              </div>
+              {% endfor %}
+          </div>
+      </div>
+  </div>
+  {% empty %}
+  <p class="text-center text-muted fst-italic">No data found.</p>
+  {% endfor %}
+</div>
+{% endblock %}
